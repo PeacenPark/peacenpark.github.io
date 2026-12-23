@@ -17,8 +17,8 @@
       --gray: #6b7280;
       --light-gray: #e5e7eb;
     }
-    * { 
-      box-sizing: border-box; 
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
     body {
@@ -69,7 +69,7 @@
       flex-grow: 1;
       padding: 16px;
     }
-    
+
     /* 탭 스타일 */
     .tabs {
       display: flex;
@@ -111,7 +111,7 @@
       display: block;
       margin: 0 auto 5px;
     }
-    
+
     /* 탭 콘텐츠 */
     .tab-content {
       display: none;
@@ -120,7 +120,7 @@
       display: block;
       animation: fadeIn 0.3s ease-in-out;
     }
-    
+
     /* 입력 그룹 스타일 */
     .input-group {
       background: white;
@@ -170,7 +170,7 @@
       border-color: var(--primary-color);
       box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
     }
-    
+
     /* 숫자 입력 필드 스타일 */
     .input-field {
       display: flex;
@@ -206,7 +206,7 @@
       color: var(--gray);
       margin-top: 8px;
     }
-    
+
     /* 라디오 버튼 그룹 */
     .radio-group {
       display: flex;
@@ -244,7 +244,7 @@
       color: white;
       border-color: var(--primary-color);
     }
-    
+
     /* 버튼 스타일 */
     .button {
       width: 100%;
@@ -261,7 +261,7 @@
     .button:hover {
       background: var(--accent-color);
     }
-    
+
     /* 결과 컨테이너 스타일 */
     .result-container {
       background: white;
@@ -361,7 +361,7 @@
       background: rgba(239, 68, 68, 0.1);
       color: var(--error);
     }
-    
+
     /* 추천 항목 스타일 */
     .recommendation-item {
       background: #f0f9ff;
@@ -385,7 +385,7 @@
       color: #555;
       margin-top: 5px;
     }
-    
+
     /* 애니메이션 */
     .fade-in {
       animation: fadeIn 0.3s ease-in-out;
@@ -394,7 +394,7 @@
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    
+
     select, .back-btn, .button {
       transition: all 0.2s ease;
     }
@@ -404,7 +404,7 @@
     .back-btn:active, .button:active {
       transform: scale(0.98);
     }
-    
+
     /* 반응형 스타일 */
     @media (min-width: 500px) {
       .container {
@@ -426,11 +426,6 @@
   </style>
 </head>
 <body>
-  <script src="firebase-config.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-  <script src="auth-guard.js"></script>
   <div class="container">
     <div class="header">
       <button class="back-btn" onclick="goBack()">
@@ -584,7 +579,7 @@
             </select>
           </div>
         </div>
-        
+
         <div class="input-group">
           <label class="input-label" for="powerCoreCount">Core 수</label>
           <div class="select-wrapper">
@@ -638,7 +633,7 @@
     // 보정 계수
     const installFactor = { "공기": 1.0, "관": 0.87, "지중": 0.75 };
     const coreFactor = { "1": 1.0, "2": 0.94, "3": 0.9, "4": 0.87 };
-    
+
     // 차단기 및 접지선 크기
     const breakerSizes = [15, 20, 30, 40, 50, 75, 100, 125, 150, 175, 200, 225, 250, 300];
 
@@ -685,7 +680,7 @@
     function switchTab(tabIndex) {
       const tabs = document.querySelectorAll('.tab');
       const tabContents = document.querySelectorAll('.tab-content');
-      
+
       tabs.forEach((tab, index) => {
         if (index === tabIndex) {
           tab.classList.add('active');
@@ -693,7 +688,7 @@
           tab.classList.remove('active');
         }
       });
-      
+
       tabContents.forEach((content, index) => {
         if (index === tabIndex) {
           content.classList.add('active');
@@ -708,7 +703,7 @@
       const calculationType = document.querySelector('input[name="calculationType"]:checked').value;
       const currentInputGroup = document.getElementById('currentInputGroup');
       const powerInputGroup = document.getElementById('powerInputGroup');
-      
+
       if (calculationType === 'current') {
         currentInputGroup.style.display = 'block';
         powerInputGroup.style.display = 'none';
@@ -842,7 +837,7 @@
             ${type} ${size} ㎟ (${cores}C) / ${method} / ${voltage}
           </div>
         </div>
-        
+
         <div class="result-row">
           <div class="result-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -857,7 +852,7 @@
             기준: KEC 2021 표 3.2.1
           </div>
         </div>
-        
+
         <div class="result-row">
           <div class="result-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -874,7 +869,7 @@
             ${baseCurrent} × ${installCoef}(${method}) × ${coreCoef}(${cores}C) = ${correctedCurrent} A
           </div>
         </div>
-        
+
         <div class="result-row">
           <div class="result-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -893,7 +888,7 @@
             선정 조건: In ≤ IZ(${correctedCurrent}A) — KEC 212.4.1
           </div>
         </div>
-        
+
         <div class="result-row">
           <div class="result-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -913,7 +908,7 @@
             }
           </div>
         </div>
-        
+
         <div class="result-row">
           <div class="result-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -929,7 +924,7 @@
             기준: 16㎟ 이하 동일, 16~35㎟는 16㎟, 35㎟ 초과는 1/2
           </div>
         </div>
-        
+
         <div class="reference">
           <div class="reference-title">KEC 기준 참고</div>
           <div class="reference-item">허용 전류: KEC 2021 표 3.2.1 기준</div>
@@ -944,13 +939,13 @@
     function calculateByPower() {
       const powerResultContainer = document.getElementById('powerResultContainer');
       powerResultContainer.style.display = 'block';
-      
+
       // 입력값 가져오기
       const calculationType = document.querySelector('input[name="calculationType"]:checked').value;
       const voltage = document.getElementById('powerVoltageType').value;
       const method = document.getElementById('powerInstallMethod').value;
       const cores = document.getElementById('powerCoreCount').value;
-      
+
       let current;
       // 전류 또는 전력에 따라 계산
       if (calculationType === 'current') {
@@ -965,7 +960,7 @@
           document.getElementById('powerResult').innerHTML = '유효한 전력 값을 입력해주세요.';
           return;
         }
-        
+
         // 전력을 전류로 변환
         const voltageVal = voltage === "단상" ? 220 : 380;
         if (voltage === "단상") {
@@ -974,18 +969,18 @@
           current = (power * 1000) / (Math.sqrt(3) * voltageVal);
         }
       }
-      
+
       // 필요한 전류에 보정 계수 적용하여 역산
       const installCoef = installFactor[method];
       const coreCoef = coreFactor[cores];
       const requiredBaseCurrent = current / (installCoef * coreCoef);
-      
+
       // 적합한 케이블 찾기 (CV, HFIX 두 타입에 대해 각각 계산)
       const recommendations = {
         CV: findSuitableCable('CV', requiredBaseCurrent),
         HFIX: findSuitableCable('HFIX', requiredBaseCurrent)
       };
-      
+
       // 추천 브레이커 계산 — KEC 212.4.1 (IB ≤ In ≤ IZ)
       // 선정된 케이블의 허용전류를 IZ, 필요전류를 IB로 사용
       // findSuitableCable은 보정 전 표(base) 허용전류를 돌려주므로 보정계수를 다시 곱해 IZ를 구함
@@ -1006,7 +1001,7 @@
         breakerText = bkSel.message;
         breakerStatus = 'error';
       }
-      
+
       // 결과 표시
       document.getElementById('powerResult').innerHTML = `
         <div class="result-row">
@@ -1023,7 +1018,7 @@
             ${calculationType === 'power' ? `${document.getElementById('powerInput').value} kW에 해당하는 전류` : '입력한 전류'}
           </div>
         </div>
-        
+
         <div class="recommendation-item">
           <div class="recommendation-title">추천 CV 케이블</div>
           <div class="recommendation-value">${recommendations.CV.size} ㎟ (${cores}C)</div>
@@ -1032,7 +1027,7 @@
             (보정 후: ${Math.round(recommendations.CV.current * installCoef * coreCoef * 10) / 10}A)
           </div>
         </div>
-        
+
         <div class="recommendation-item">
           <div class="recommendation-title">추천 HFIX 케이블</div>
           <div class="recommendation-value">${recommendations.HFIX.size} ㎟ (${cores}C)</div>
@@ -1041,7 +1036,7 @@
             (보정 후: ${Math.round(recommendations.HFIX.current * installCoef * coreCoef * 10) / 10}A)
           </div>
         </div>
-        
+
         <div class="recommendation-item">
           <div class="recommendation-title">추천 차단기 ${getBreakerStatusTag(breakerStatus)}</div>
           <div class="recommendation-value">${breakerText}</div>
@@ -1049,7 +1044,7 @@
             선정 조건: IB(${current.toFixed(1)}A) ≤ In ≤ IZ(${izForBreaker.toFixed(1)}A) — KEC 212.4.1
           </div>
         </div>
-        
+
         <div class="recommendation-item">
           <div class="recommendation-title">추천 접지선 굵기</div>
           <div class="recommendation-value">
@@ -1057,7 +1052,7 @@
             HFIX: ${getGroundSize(recommendations.HFIX.size)}
           </div>
         </div>
-        
+
         <div class="reference">
           <div class="reference-title">참고사항</div>
           <div class="reference-item">케이블 선택 시 열악한 환경이나 여유율을 고려해 한 단계 상향할 수 있습니다.</div>
@@ -1065,21 +1060,21 @@
         </div>
       `;
     }
-    
+
     // 적합한 케이블 찾기 함수
     function findSuitableCable(type, requiredCurrent) {
       const sizes = Object.keys(cableData[type]).map(Number).sort((a, b) => a - b);
-      
+
       // 요구전류 이상을 만족하는 가장 작은 케이블 찾기
       for (let i = 0; i < sizes.length; i++) {
         const size = sizes[i];
         const current = cableData[type][size];
-        
+
         if (current >= requiredCurrent) {
           return { size: size, current: current };
         }
       }
-      
+
       // 모든 케이블이 요구전류를 만족하지 못하면 최대 케이블 반환
       const maxSize = Math.max(...sizes);
       return { size: maxSize, current: cableData[type][maxSize] };
@@ -1096,12 +1091,12 @@
           } else {
             updateResult();
           }
-          
+
           // 선택시 애니메이션 효과 추가
           const resultContainer = document.querySelector('.result-container');
           resultContainer.style.opacity = '0';
           resultContainer.style.transform = 'translateY(5px)';
-          
+
           setTimeout(() => {
             resultContainer.style.opacity = '1';
             resultContainer.style.transform = 'translateY(0)';
@@ -1109,14 +1104,14 @@
           }, 100);
         });
       });
-      
+
       // 전력/전류 입력 필드에 Enter 키 이벤트 추가
       document.getElementById('currentInput').addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
           calculateByPower();
         }
       });
-      
+
       document.getElementById('powerInput').addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
           calculateByPower();

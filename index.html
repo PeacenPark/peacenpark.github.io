@@ -20,7 +20,7 @@
       --card-bg: #1e3a5f;
       --shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
-    
+
     body {
       font-family: 'Segoe UI', 'Noto Sans KR', sans-serif;
       background: var(--light-bg);
@@ -28,7 +28,7 @@
       padding: 0;
       color: #333;
     }
-    
+
     /* 헤더 스타일 */
     .header {
       background-color: white;
@@ -38,38 +38,38 @@
       top: 0;
       z-index: 100;
     }
-    
+
     .container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
-    
+
     .header-content {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-    
+
     .logo {
       display: flex;
       align-items: center;
       text-decoration: none;
       color: var(--primary-color);
     }
-    
+
     .logo i {
       font-size: 28px;
       margin-right: 10px;
     }
-    
+
     .logo-text {
       font-weight: bold;
       font-size: 20px;
       color: #1e3a5f;
     }
-    
+
     /* 알리익스프레스 제품 링크 */
     .affiliate-products {
       display: flex !important;
@@ -79,7 +79,7 @@
       visibility: visible !important;
       opacity: 1 !important;
     }
-    
+
     .product-link {
       display: flex !important;
       align-items: center;
@@ -97,115 +97,115 @@
       visibility: visible !important;
       opacity: 1 !important;
     }
-    
+
     .product-link:hover {
       transform: translateY(-3px);
       box-shadow: 0 4px 15px rgba(74, 144, 226, 0.25);
       border-color: var(--primary-color);
       background: #f8fbff;
     }
-    
+
     .product-image {
       width: 45px;
       height: 45px;
       object-fit: contain;
       border-radius: 6px;
     }
-    
+
     .product-text {
       white-space: nowrap;
       color: #1e3a5f;
       font-weight: 600;
       font-size: 14px;
     }
-    
+
     @media (max-width: 768px) {
       .header-content {
         gap: 10px;
       }
-      
+
       .logo i {
         font-size: 24px;
         margin-right: 8px;
       }
-      
+
       .logo-text {
         font-size: 16px;
       }
-      
+
       .affiliate-products {
         gap: 8px;
       }
-      
+
       .product-link {
         padding: 5px 8px;
       }
-      
+
       .product-image {
         width: 35px;
         height: 35px;
       }
-      
+
       .product-text {
         font-size: 11px;
       }
     }
-    
+
     @media (max-width: 480px) {
       .header-content {
         gap: 8px;
       }
-      
+
       .logo i {
         font-size: 20px;
         margin-right: 6px;
       }
-      
+
       .logo-text {
         font-size: 14px;
       }
-      
+
       .affiliate-products {
         gap: 6px;
       }
-      
+
       .product-link {
         padding: 4px 6px;
       }
-      
+
       .product-image {
         width: 30px;
         height: 30px;
       }
-      
+
       .product-text {
         font-size: 10px;
       }
     }
-    
+
     .logo {
       display: flex;
       align-items: center;
       text-decoration: none;
       color: var(--primary-color);
     }
-    
+
     .logo i {
       font-size: 28px;
       margin-right: 10px;
     }
-    
+
     .logo-text {
       font-weight: bold;
       font-size: 20px;
       color: #1e3a5f;
     }
-    
+
     /* 메인 컨텐츠 */
     .main-content {
       padding: 10px 0;
     }
-    
+
     /* 계산기 그리드 */
     .calculator-grid {
       display: grid;
@@ -215,7 +215,7 @@
       margin: 0 auto;
       padding: 15px;
     }
-    
+
     @media (min-width: 768px) {
       .calculator-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -223,7 +223,7 @@
         padding: 25px;
       }
     }
-    
+
     @media (min-width: 992px) {
       .calculator-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -231,7 +231,7 @@
         padding: 30px;
       }
     }
-    
+
     .calculator-card {
       background: #2b5596;
       border-radius: 16px;
@@ -248,43 +248,43 @@
       height: auto;
       align-items: center;
     }
-    
+
     .calculator-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 8px 16px rgba(0,0,0,0.3);
       background-color: #3466ad;
     }
-    
+
     .calculator-icon {
       width: 50px;
       height: 50px;
       margin-right: 12px;
       float: left;
     }
-    
+
     .calculator-content {
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    
+
     .dual-icon {
       display: flex;
       justify-content: center;
       width: 60px;
       height: 60px;
     }
-    
+
     .icon-left {
       width: 30px;
       height: 60px;
     }
-    
+
     .icon-right {
       width: 30px;
       height: 60px;
     }
-    
+
     .calculator-title {
       font-size: 22px;
       font-weight: 500;
@@ -295,7 +295,7 @@
       transition: none;
       text-align: left;
     }
-    
+
     .calculator-desc {
       font-size: 14px;
       color: #aad4ff;
@@ -306,7 +306,7 @@
       background: none;
       border-radius: 0;
     }
-    
+
     .calculator-status {
       margin-left: auto;
       display: flex;
@@ -314,19 +314,19 @@
       align-items: center;
       min-width: 60px;
     }
-    
+
     .calculator-status-label {
       font-size: 12px;
       color: #aad4ff;
       margin-bottom: 2px;
     }
-    
+
     .calculator-status-value {
       font-size: 18px;
       font-weight: 500;
       color: #fff;
     }
-    
+
     /* 노트 섹션 */
     .note {
       margin-top: 10px;
@@ -341,41 +341,41 @@
       border-radius: 16px;
       border-left: 4px solid var(--primary-color);
     }
-    
+
     /* 푸터 */
     .footer {
       background-color: #1e1e1e;
       padding: 30px 0;
       margin-top: 20px;
     }
-    
+
     .footer-content {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    
+
     .footer-text {
       font-size: 14px;
       color: #999;
       margin-bottom: 15px;
     }
-    
+
     .social-links {
       display: flex;
       gap: 15px;
     }
-    
+
     .social-link {
       color: #666;
       font-size: 18px;
       transition: color 0.2s ease;
     }
-    
+
     .social-link:hover {
       color: var(--primary-color);
     }
-    
+
     /* 설치 프롬프트 스타일 */
     #installPrompt {
       position: fixed;
@@ -390,12 +390,12 @@
       border-top: 4px solid var(--primary-color);
       animation: slideUp 0.3s ease-out;
     }
-    
+
     @keyframes slideUp {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
     }
-    
+
     .prompt-container {
       display: flex;
       align-items: center;
@@ -403,36 +403,36 @@
       max-width: 800px;
       margin: 0 auto;
     }
-    
+
     .prompt-icon {
       margin-right: 15px;
       color: var(--primary-color);
       font-size: 28px;
     }
-    
+
     .prompt-content {
       flex: 1;
     }
-    
+
     .prompt-title {
       font-weight: bold;
       font-size: 16px;
       margin-bottom: 5px;
       color: #333;
     }
-    
+
     .prompt-description {
       font-size: 14px;
       color: #666;
       margin-bottom: 0;
     }
-    
+
     .prompt-buttons {
       display: flex;
       gap: 10px;
       margin-left: 10px;
     }
-    
+
     #installButton {
       background: var(--primary-color);
       color: white;
@@ -443,11 +443,11 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    
+
     #installButton:hover {
       background: var(--hover-color);
     }
-    
+
     #closePrompt {
       background: transparent;
       border: 1px solid #ddd;
@@ -456,11 +456,11 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    
+
     #closePrompt:hover {
       background: #f5f5f5;
     }
-    
+
     /* iOS 설치 안내 모달 */
     #iosInstallModal {
       position: fixed;
@@ -474,7 +474,7 @@
       align-items: center;
       justify-content: center;
     }
-    
+
     .modal-content {
       background: white;
       padding: 24px;
@@ -483,25 +483,25 @@
       width: 360px;
       text-align: center;
     }
-    
+
     .modal-title {
       font-size: 18px;
       font-weight: bold;
       margin-bottom: 20px;
       color: #333;
     }
-    
+
     .install-steps {
       text-align: left;
       margin: 20px 0;
     }
-    
+
     .install-steps li {
       margin-bottom: 12px;
       display: flex;
       align-items: center;
     }
-    
+
     .step-number {
       background: var(--primary-color);
       color: white;
@@ -515,14 +515,14 @@
       margin-right: 10px;
       flex-shrink: 0;
     }
-    
+
     .ios-instruction-image {
       max-width: 100%;
       margin: 10px 0;
       border: 1px solid #ddd;
       border-radius: 8px;
     }
-    
+
     #closeModalButton {
       background: var(--primary-color);
       color: white;
@@ -536,11 +536,6 @@
   </style>
 </head>
 <body>
-  <script src="firebase-config.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-  <script src="auth-guard.js"></script>
   <!-- 헤더 섹션 -->
   <header class="header">
     <div class="container">
@@ -549,7 +544,7 @@
           <i class="fas fa-bolt"></i>
           <span class="logo-text">전기(공사) 계산기</span>
         </a>
-        
+
         <!-- 알리익스프레스 제품 링크 -->
         <div class="affiliate-products">
           <a href="https://s.click.aliexpress.com/e/_c3IsIG19" target="_blank" rel="noopener" class="product-link">
@@ -579,7 +574,7 @@
               <path d="M150 600C150 650 200 700 250 700H550C600 700 650 650 650 600" stroke="#4a90e2" stroke-width="40" stroke-linecap="round"/>
               <path d="M150 200V600" stroke="#4a90e2" stroke-width="40" stroke-linecap="round"/>
               <path d="M650 200V600" stroke="#4a90e2" stroke-width="40" stroke-linecap="round"/>
-              
+
               <!-- 내부 전선 -->
               <path d="M250 100V700" stroke="#ed7d31" stroke-width="25" stroke-linecap="round"/>
               <path d="M350 100V700" stroke="#0070c0" stroke-width="25" stroke-linecap="round"/>
@@ -592,7 +587,7 @@
             <div class="calculator-desc">다양한 환경과 조건에서의 케이블 용량을 계산합니다.</div>
           </div>
         </a>
-        
+
         <!-- 계산기 2 -->
         <a href="conduit-size.html" class="calculator-card">
           <div class="calculator-icon">
@@ -602,7 +597,7 @@
               <path d="M550 100V700" stroke="#4a90e2" stroke-width="60" stroke-linecap="round"/>
               <path d="M250 100C250 100 250 50 400 50C550 50 550 100 550 100" stroke="#4a90e2" stroke-width="40" stroke-linecap="round"/>
               <path d="M250 700C250 700 250 750 400 750C550 750 550 700 550 700" stroke="#4a90e2" stroke-width="40" stroke-linecap="round"/>
-              
+
               <!-- 내부 전선 -->
               <path d="M350 100V700" stroke="#f8d86a" stroke-width="20" stroke-linecap="round"/>
               <path d="M400 100V700" stroke="#ed7d31" stroke-width="20" stroke-linecap="round"/>
@@ -614,19 +609,19 @@
             <div class="calculator-desc">전선 수량과 규격에 따른 적정 전선관 크기를 계산합니다.</div>
           </div>
         </a>
-        
+
         <!-- 계산기 3 -->
         <a href="voltage-drop.html" class="calculator-card">
           <div class="calculator-icon">
             <svg width="50" height="50" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- LED 평면도 -->
               <rect x="250" y="150" width="300" height="300" rx="10" stroke="#4a90e2" stroke-width="30" fill="none"/>
-              
+
               <!-- LED 칩 -->
               <rect x="300" y="200" width="200" height="200" fill="#f8d86a"/>
               <path d="M300 300H500" stroke="#4a90e2" stroke-width="20"/>
               <path d="M400 200V400" stroke="#4a90e2" stroke-width="20"/>
-              
+
               <!-- 전압강하 표시 -->
               <path d="M400 450L400 550" stroke="#4a90e2" stroke-width="20" stroke-dasharray="10 10"/>
               <path d="M350 550L450 550" stroke="#4a90e2" stroke-width="20"/>
@@ -639,17 +634,17 @@
             <div class="calculator-desc">LED 조명 시스템의 전압강하를 계산합니다.</div>
           </div>
         </a>
-        
+
         <!-- 계산기 4 -->
         <a href="moltal.html" class="calculator-card">
           <div class="calculator-icon">
             <svg width="50" height="50" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- 충전재 통 -->
               <path d="M250 250H550V650C550 650 550 700 400 700C250 700 250 650 250 650V250Z" stroke="#4a90e2" stroke-width="40" fill="none"/>
-              
+
               <!-- 손잡이 -->
               <path d="M300 250V150C300 150 300 100 400 100C500 100 500 150 500 150V250" stroke="#4a90e2" stroke-width="30"/>
-              
+
               <!-- 충전재 층 -->
               <rect x="270" y="350" width="260" height="60" fill="#a9d18e"/>
               <rect x="270" y="450" width="260" height="60" fill="#a9d18e"/>
@@ -661,23 +656,23 @@
             <div class="calculator-desc">몰탈, 아스콘 등 충전재의 필요 용량을 계산합니다.</div>
           </div>
         </a>
-        
+
         <!-- 계산기 5 (접지 계산기) -->
         <a href="earth.html" class="calculator-card">
           <div class="calculator-icon">
             <svg width="50" height="50" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- 접지봉 -->
               <path d="M400 100V450" stroke="#4a90e2" stroke-width="40" stroke-linecap="round"/>
-              
+
               <!-- 접지 삼각형 -->
               <path d="M300 450L400 700L500 450H300Z" stroke="#4a90e2" stroke-width="40" fill="none"/>
-              
+
               <!-- 접지선 -->
               <path d="M330 350L470 350" stroke="#ed7d31" stroke-width="20"/>
               <path d="M340 300L460 300" stroke="#ed7d31" stroke-width="20"/>
               <path d="M350 250L450 250" stroke="#ed7d31" stroke-width="20"/>
               <path d="M360 200L440 200" stroke="#ed7d31" stroke-width="20"/>
-              
+
               <!-- 접지 파동 효과 -->
               <path d="M250 550C250 550 300 500 400 500C500 500 550 550 550 550" stroke="#f8d86a" stroke-width="15" stroke-linecap="round" stroke-dasharray="10 10"/>
               <path d="M200 600C200 600 300 525 400 525C500 525 600 600 600 600" stroke="#f8d86a" stroke-width="15" stroke-linecap="round" stroke-dasharray="10 10"/>
@@ -689,7 +684,7 @@
           </div>
         </a>
       </div>
-      
+
       <!-- 노트 섹션 -->
       <div class="note">
         <p>
@@ -701,7 +696,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- 푸터 섹션 -->
   <footer class="footer">
     <div class="container">
@@ -716,16 +711,16 @@
       </div>
     </div>
   </footer>
-  
+
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js')
       .then(function(reg) {
         console.log('서비스 워커 등록 성공:', reg.scope);
-        
+
         // 즉시 업데이트 확인
         reg.update();
-        
+
         // 새 버전이 있으면 즉시 활성화
         reg.addEventListener('updatefound', function() {
           const newWorker = reg.installing;
@@ -739,13 +734,13 @@
       }).catch(function(error) {
         console.log('서비스 워커 등록 실패:', error);
       });
-      
+
     // 컨트롤러가 변경되면 즉시 리로드
     navigator.serviceWorker.addEventListener('controllerchange', function() {
       window.location.reload();
     });
   }
 </script>
-  
+
 </body>
 </html>

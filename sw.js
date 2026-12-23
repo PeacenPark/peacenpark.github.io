@@ -8,8 +8,12 @@
 //
 // 캐시 버전(CACHE_NAME)은 이제 매번 올릴 필요가 없습니다.
 // 아이콘 등 정적 리소스를 교체했을 때만 숫자를 올리세요.
+//
+// (로그인/회원가입/승인 기능을 전부 제거하면서 login.html,
+//  auth-guard.js, firebase-config.js 는 더 이상 쓰이지 않으므로
+//  미리 받아두는 목록에서도 뺐습니다. v10 → v11)
 // ============================================================
-const CACHE_NAME = 'electric-calculator-v10';
+const CACHE_NAME = 'electric-calculator-v11';
 
 // 오프라인 대비용으로 미리 받아두는 파일들
 const urlsToCache = [
@@ -27,11 +31,7 @@ const urlsToCache = [
   '/conduit-size.html',
   '/voltage-drop.html',
   '/moltal.html',
-  '/earth.html',
-  // 인증 관련
-  '/login.html',
-  '/auth-guard.js',
-  '/firebase-config.js'
+  '/earth.html'
 ];
 
 // 항상 최신을 우선 확인할 확장자

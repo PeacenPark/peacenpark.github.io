@@ -254,11 +254,6 @@
   </style>
 </head>
 <body>
-  <script src="firebase-config.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-  <script src="auth-guard.js"></script>
   <div class="sticky-header">
     <button class="home-btn" onclick="goBack()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -269,7 +264,7 @@
     </button>
     <div class="headers" style=" font-weight: bold; font-size: 30px; color: var(--primary-color);">충전재 계산기</div>
   </div>
-  
+
   <div class="card">
     <div class="field-group">
       <label>자재 선택</label>
@@ -363,30 +358,30 @@ function goBack() {
 
 
     let currentInputMode = 'dimensions';
-    
+
     // 페이지 로드 시 초기화
     window.onload = function() {
       // 콘크리트가 기본값이므로 다짐률 섹션 감추기
       toggleCompactionVisibility('concrete');
     };
-    
+
     function selectMaterial(element) {
       // 모든 버튼에서 active 클래스 제거
       document.querySelectorAll('.material-btn[data-value]').forEach(btn => {
         btn.classList.remove('active');
       });
-      
+
       // 선택된 버튼에 active 클래스 추가
       element.classList.add('active');
-      
+
       // hidden input에 값 설정
       const materialValue = element.getAttribute('data-value');
       document.getElementById('material').value = materialValue;
-      
+
       // 자재에 따라 다짐률 표시 여부 결정
       toggleCompactionVisibility(materialValue);
     }
-    
+
     function toggleCompactionVisibility(materialValue) {
       const compactionSection = document.getElementById('compaction-section');
       if (materialValue === 'ascon' || materialValue === 'soil') {
@@ -395,19 +390,19 @@ function goBack() {
         compactionSection.style.display = 'none';
       }
     }
-    
+
     function selectInputMode(element) {
       // 모든 버튼에서 active 클래스 제거
       document.querySelectorAll('.material-btn[data-input-mode]').forEach(btn => {
         btn.classList.remove('active');
       });
-      
+
       // 선택된 버튼에 active 클래스 추가
       element.classList.add('active');
-      
+
       // 입력 모드 설정
       currentInputMode = element.getAttribute('data-input-mode');
-      
+
       // 해당하는 입력 폼 표시
       if (currentInputMode === 'dimensions') {
         document.getElementById('dimensions-input').style.display = 'block';
@@ -417,12 +412,12 @@ function goBack() {
         document.getElementById('area-input').style.display = 'block';
       }
     }
-    
+
     function validateNumber(input) {
       const value = parseFloat(input.value);
       const errorId = input.id + '-error';
       const errorElement = document.getElementById(errorId);
-      
+
       if (isNaN(value) || value <= 0) {
         input.classList.add('error');
         if (errorElement) {
@@ -437,35 +432,35 @@ function goBack() {
         return true;
       }
     }
-    
+
     function updateAreaFromSize() {
       const width = parseFloat(document.getElementById('width').value);
       const length = parseFloat(document.getElementById('length').value);
-      
+
       if (!isNaN(width) && !isNaN(length) && width > 0 && length > 0) {
         document.getElementById('area').value = (width * length).toFixed(2);
       }
     }
-    
+
     function getAreaValue() {
       if (currentInputMode === 'dimensions') {
         const width = parseFloat(document.getElementById('width').value);
         const length = parseFloat(document.getElementById('length').value);
-        
+
         if (isNaN(width) || isNaN(length) || width <= 0 || length <= 0) {
           return null;
         }
-        
+
         return width * length;
       } else {
         const area = parseFloat(document.getElementById('area').value);
         return isNaN(area) || area <= 0 ? null : area;
       }
     }
-    
+
     function validateInputs() {
       let isValid = true;
-      
+
       // 넓이 검증
       const area = getAreaValue();
       if (area === null) {
@@ -477,37 +472,37 @@ function goBack() {
         }
         isValid = false;
       }
-      
+
       // 두께 검증
       const depth = parseFloat(document.getElementById('depth').value);
       if (isNaN(depth) || depth <= 0) {
         validateNumber(document.getElementById('depth'));
         isValid = false;
       }
-      
+
       return isValid;
     }
-    
+
     function calculate() {
       if (!validateInputs()) {
         alert('모든 필수 항목을 올바르게 입력해주세요.');
         return;
       }
-      
+
       const material = document.getElementById('material').value;
       const area = getAreaValue();
       const depth = parseFloat(document.getElementById('depth').value);
       const margin = parseFloat(document.getElementById('margin').value || 0);
       const compaction = parseFloat(document.getElementById('compaction').value || 100);
-      
+
       // 계산 로직
       const baseVolume = (area * depth) / 100; // 기본 부피 (㎥)
       const volumeWithMargin = baseVolume * (1 + margin / 100); // 여유분 포함 부피
-      
+
       // 자재별 특성 정의
       const materialProperties = {
-        concrete: { 
-          density: 2.3, 
+        concrete: {
+          density: 2.3,
           name: '콘크리트',
           unit: '',
           bagWeight: 0,
@@ -515,8 +510,8 @@ function goBack() {
           needsCompaction: false,
           mixerCapacity: 6
         },
-        ascon: { 
-          density: 2.2, 
+        ascon: {
+          density: 2.2,
           name: '아스콘',
           unit: '',
           bagWeight: 25,
@@ -524,8 +519,8 @@ function goBack() {
           needsCompaction: true,
           mixerCapacity: 0
         },
-        mortar: { 
-          density: 2.0, 
+        mortar: {
+          density: 2.0,
           name: '몰탈',
           unit: '',
           bagWeight: 40,
@@ -533,8 +528,8 @@ function goBack() {
           needsCompaction: false,
           mixerCapacity: 6
         },
-        soil: { 
-          density: 1.6, 
+        soil: {
+          density: 1.6,
           name: '흙',
           unit: '',
           bagWeight: 0,
@@ -543,25 +538,25 @@ function goBack() {
           mixerCapacity: 0
         }
       };
-      
+
       const props = materialProperties[material];
-      
+
       // 다짐 적용이 필요한 자재 처리
       let finalVolume = volumeWithMargin;
       if (props.needsCompaction) {
         finalVolume = volumeWithMargin / (compaction / 100);
       }
-      
+
       // 중량 계산
       const totalWeightTon = finalVolume * props.density;
       const totalWeightKg = totalWeightTon * 1000;
-      
+
       // 포대 수 계산 (해당되는 자재만)
       const bagCount = props.bagWeight ? Math.ceil(totalWeightKg / props.bagWeight) : null;
-      
+
       // 레미콘/믹서트럭 수 계산 (해당되는 자재만)
       const mixerCount = props.mixerCapacity > 0 ? Math.ceil(volumeWithMargin / props.mixerCapacity) : null;
-      
+
       // 결과 표시 구성
       let resultHTML = `
         <div class="result-title">${props.name} 계산 결과</div>
@@ -571,35 +566,32 @@ function goBack() {
         <div><strong>기본 부피:</strong> ${baseVolume.toFixed(2)} ㎥</div>
         <div><strong>여유율 ${margin}% 적용 부피:</strong> ${volumeWithMargin.toFixed(2)} ㎥</div>
       `;
-      
+
       if (props.needsCompaction) {
         resultHTML += `<div><strong>다짐 전 필요 부피 (다짐률 ${compaction}%):</strong> ${finalVolume.toFixed(2)} ㎥</div>`;
       }
-      
+
       resultHTML += `
         <div class="divider"></div>
         <div><strong>예상 중량:</strong> ${totalWeightTon.toFixed(2)} 톤 (${Math.round(totalWeightKg).toLocaleString()} kg)</div>
       `;
-      
+
       if (bagCount) {
         resultHTML += `<div><strong>필요 자재량:</strong> 약 ${bagCount.toLocaleString()} ${props.bagUnit}</div>`;
       }
-      
+
       if (mixerCount) {
         resultHTML += `<div><strong>레미콘 차량 수:</strong> 약 ${mixerCount} 대 (${props.mixerCapacity}㎥ 기준)</div>`;
       }
-      
+
       // 결과창 표시
       const resultElement = document.getElementById('result');
       resultElement.innerHTML = resultHTML;
       resultElement.style.display = 'block';
-      
+
       // 결과창으로 스크롤
       resultElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   </script>
 </body>
 </html>
-
-
-

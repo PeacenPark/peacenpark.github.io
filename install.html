@@ -88,21 +88,16 @@
     </style>
 </head>
 <body>
-    <script src="firebase-config.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-    <script src="auth-guard.js"></script>
     <div class="logo">
         <!-- 앱 로고 이미지 -->
         <img src="/images/icon-192.png" alt="앱 아이콘" width="100" height="100">
     </div>
-    
+
     <h1>앱 설치하기</h1>
     <p>더 빠르고 안전한 경험을 위해 앱을 설치하세요.</p>
-    
+
     <button id="installButton" class="install-btn">앱 설치하기</button>
-    
+
     <!-- Android 설치 안내 -->
     <div id="androidInstructions" class="instructions">
         <h2>Android 설치 방법</h2>
@@ -113,7 +108,7 @@
         </ol>
         <img src="/images/android-install.png" alt="Android 설치 방법">
     </div>
-    
+
     <!-- iOS 설치 안내 -->
     <div id="iosInstructions" class="instructions">
         <h2>iOS 설치 방법</h2>
@@ -125,44 +120,44 @@
         </ol>
         <img src="/images/ios-install.png" alt="iOS 설치 방법">
     </div>
-    
+
     <!-- 지원되지 않는 브라우저 메시지 -->
     <div id="notSupportedMessage" class="hidden">
         <p>죄송합니다. 현재 사용 중인 브라우저에서는 앱 설치가 지원되지 않습니다.</p>
         <p>Chrome(Android) 또는 Safari(iOS)에서 다시 시도해주세요.</p>
     </div>
-    
+
     <div id="installingMessage" class="hidden">
         <p>앱을 설치하는 중입니다<span class="loading"></span></p>
     </div>
-    
+
     <div class="footer">
         <p>문제가 있으신가요? <a href="mailto:support@example.com">지원팀에 문의하세요</a></p>
     </div>
-    
+
     <script>
         // 기기 및 브라우저 감지
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
         const isAndroid = /Android/.test(navigator.userAgent);
         const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
         const isChrome = /Chrome/.test(navigator.userAgent);
-        
+
         // 설치 가능 여부 확인
         const canInstall = (isAndroid && isChrome) || (isIOS && isSafari);
-        
+
         const installButton = document.getElementById('installButton');
         const androidInstructions = document.getElementById('androidInstructions');
         const iosInstructions = document.getElementById('iosInstructions');
         const notSupportedMessage = document.getElementById('notSupportedMessage');
         const installingMessage = document.getElementById('installingMessage');
-        
+
         let deferredPrompt;
-        
+
         // URL 파라미터 감지
         const urlParams = new URLSearchParams(window.location.search);
         const autoInstall = urlParams.get('auto') === 'true';
         const source = urlParams.get('source') || 'direct';
-        
+
         // 설치 추적을 위한 함수
         function trackInstallAttempt(status, details = {}) {
             try {
@@ -173,35 +168,35 @@
                     userAgent: navigator.userAgent,
                     ...details
                 };
-                
+
                 // 서버에 설치 시도 기록 (선택사항)
                 fetch('/api/track-install', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 }).catch(err => console.error('추적 오류:', err));
-                
+
                 // 또는 로컬 스토리지에 저장
                 localStorage.setItem('installAttempt', JSON.stringify(data));
             } catch (err) {
                 console.error('설치 추적 오류:', err);
             }
         }
-        
+
         // 설치 가능 여부에 따른 UI 업데이트
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            
+
             // 설치 버튼 표시
             installButton.style.display = 'inline-block';
-            
+
             if (isAndroid) {
                 androidInstructions.style.display = 'block';
             }
-            
+
             trackInstallAttempt('prompt-ready');
-            
+
             // 자동 설치 파라미터가 있으면 자동으로 설치 프롬프트 표시
             if (autoInstall) {
                 setTimeout(() => {
@@ -209,7 +204,7 @@
                 }, 1000);
             }
         });
-        
+
         // iOS용 설치 안내
         if (isIOS) {
             if (navigator.standalone) {
@@ -221,31 +216,31 @@
                 trackInstallAttempt('instructions-shown', { platform: 'ios' });
             }
         }
-        
+
         // 설치 지원 안됨
         if (!canInstall) {
             notSupportedMessage.classList.remove('hidden');
             trackInstallAttempt('not-supported', { browser: navigator.userAgent });
         }
-        
+
         // 설치 버튼 이벤트
         installButton.addEventListener('click', async () => {
             if (!deferredPrompt) return;
-            
+
             installButton.disabled = true;
             installButton.textContent = '설치 준비 중...';
             installingMessage.classList.remove('hidden');
-            
+
             trackInstallAttempt('button-clicked');
-            
+
             try {
                 deferredPrompt.prompt();
                 const { outcome } = await deferredPrompt.userChoice;
-                
+
                 if (outcome === 'accepted') {
                     installButton.textContent = '설치 완료!';
                     trackInstallAttempt('installation-accepted');
-                    
+
                     // 성공 페이지로 리디렉션 (선택사항)
                     setTimeout(() => {
                         window.location.href = '/install-success.html';
@@ -255,7 +250,7 @@
                     installButton.disabled = false;
                     installingMessage.classList.add('hidden');
                     trackInstallAttempt('installation-dismissed');
-                    
+
                     // 3초 후 버튼 복원
                     setTimeout(() => {
                         installButton.textContent = '앱 설치하기';
@@ -268,31 +263,31 @@
                 installButton.disabled = false;
                 installingMessage.classList.add('hidden');
                 trackInstallAttempt('installation-error', { error: err.message });
-                
+
                 // 3초 후 버튼 복원
                 setTimeout(() => {
                     installButton.textContent = '다시 시도하기';
                     installButton.disabled = false;
                 }, 3000);
             }
-            
+
             deferredPrompt = null;
         });
-        
+
         // 앱이 이미 설치되었는지 확인
         window.addEventListener('appinstalled', (e) => {
             installButton.textContent = '설치 완료!';
             installButton.disabled = true;
             installingMessage.classList.add('hidden');
-            
+
             trackInstallAttempt('installation-completed');
-            
+
             // 설치 완료 페이지로 리디렉션 (선택사항)
             setTimeout(() => {
                 window.location.href = '/install-success.html';
             }, 2000);
         });
-        
+
         // 페이지 로드 완료 추적
         window.addEventListener('load', () => {
             trackInstallAttempt('page-loaded');
