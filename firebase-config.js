@@ -9,7 +9,7 @@
 // 실제 접근 제어는 Firestore 보안 규칙(firestore.rules)이 담당합니다).
 // ============================================================
 window.firebaseConfig = {
-  apiKey: "AIzaSyDQ9jeG9PdrKpwZiyJOyFCeWmGmE7D_YKw",
+   apiKey: "AIzaSyDQ9jeG9PdrKpwZiyJOyFCeWmGmE7D_YKw",
   authDomain: "eleccalc-909a7.firebaseapp.com",
   projectId: "eleccalc-909a7",
   storageBucket: "eleccalc-909a7.firebasestorage.app",
